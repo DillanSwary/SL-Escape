@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drnll4gl2r1nm"
+path="res://.godot/imported/ennard_jumpscare.mp3-f67d32aaf47a29d8983ceaa67fc65c0d.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/ennard_jumpscare.mp3"
+dest_files=["res://.godot/imported/ennard_jumpscare.mp3-f67d32aaf47a29d8983ceaa67fc65c0d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

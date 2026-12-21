@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://2uvury4nrrhq"
+path="res://.godot/imported/controlled-shock.mp3-82af8f5d16f3323c33c19aaba1c697b8.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/controlled-shock.mp3"
+dest_files=["res://.godot/imported/controlled-shock.mp3-82af8f5d16f3323c33c19aaba1c697b8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cnu0j322dcks3"]
+
+[ext_resource type="Texture2D" uid="uid://bmm6o7r8y4jcm" path="res://Sprites/makebead-sprite-sheet-256x256-4f.png" id="1_0bnu1"]
+[ext_resource type="Script" uid="uid://koamw0u1v3lm" path="res://boss.gd" id="1_skx2t"]
+[ext_resource type="Texture2D" uid="uid://bpraode4hqwiy" path="res://Lights/main.png" id="2_6xxrv"]
+[ext_resource type="AudioStream" uid="uid://d3pfmb4xlywv" path="res://Sound Effects/explode.mp3" id="4_lnbgr"]
+[ext_resource type="Texture2D" uid="uid://c13h7igbbpfpy" path="res://Sprites/images (11).png" id="5_o1i15"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vy24t"]
+size = Vector2(182, 253)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xxrv"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skx2t"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnbgr"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1i15"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_we8h1"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvofc"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef0k6"]
+atlas = ExtResource("1_0bnu1")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vy24t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xxrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skx2t")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_lnbgr")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1i15")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_we8h1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_kvofc")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ef0k6")
+}],
+"loop": 1,
+"name": &"low_health",
+"speed": 5.0
+}]
+
+[node name="Boss" type="Node2D" unique_id=2048314796]
+script = ExtResource("1_skx2t")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=510695025]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=968093355]
+position = Vector2(5, -1.5)
+shape = SubResource("RectangleShape2D_vy24t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=82420569]
+sprite_frames = SubResource("SpriteFrames_vy24t")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1792771613]
+position = Vector2(9.999992, 22)
+scale = Vector2(3.2925003, 2.9650006)
+texture = ExtResource("2_6xxrv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1922325401]
+stream = ExtResource("4_lnbgr")
+volume_db = 12.0
+
+[node name="Timer" type="Timer" parent="." unique_id=295992762]
+wait_time = 1.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1906312020]
+visible = false
+position = Vector2(50.000008, 57.000008)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_o1i15")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1853391537]
+visible = false
+position = Vector2(-7.9999995, 13.999999)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_o1i15")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=985421884]
+visible = false
+position = Vector2(54.999996, -20.999998)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_o1i15")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1745027457]
+visible = false
+position = Vector2(-46.999996, 66.99999)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_o1i15")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1120040150]
+visible = false
+position = Vector2(45.999977, -93.99999)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_o1i15")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

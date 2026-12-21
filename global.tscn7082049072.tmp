@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dpoglefhay8fq"]
+
+[ext_resource type="AudioStream" uid="uid://c17xav0vu6jhf" path="res://Music/Ventilation Ducts.wav" id="1_6q3x5"]
+[ext_resource type="Script" uid="uid://dc8dbxpse7gnp" path="res://global.gd" id="1_qxp0b"]
+
+[node name="Global" type="Node" unique_id=2106957927]
+script = ExtResource("1_qxp0b")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=654340676]
+stream = ExtResource("1_6q3x5")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=56917763]

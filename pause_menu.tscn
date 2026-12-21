@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://deykamwsptgna"]
+
+[ext_resource type="Script" uid="uid://dd1mhxgvr1uae" path="res://pause_menu.gd" id="1_hdmo1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vy24t"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_0kbvj"]
+font_size = 50
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=297114839]
+process_mode = 3
+script = ExtResource("1_hdmo1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1779614165]
+offset_right = 1153.0
+offset_bottom = 646.0
+color = Color(0, 0, 0, 0.28627452)
+
+[node name="Button" type="Button" parent="." unique_id=1750539695]
+offset_right = 1153.0
+offset_bottom = 126.0
+theme_override_font_sizes/font_size = 150
+text = "Resume"
+
+[node name="Control" type="Control" parent="." unique_id=47569790]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 211.0
+offset_right = 221.0
+offset_bottom = 633.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=553144540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -31.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1158080688]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=188676126]
+layout_mode = 2
+text = "Volume"
+label_settings = SubResource("LabelSettings_vy24t")
+
+[node name="Volume" type="HSlider" parent="Control/MarginContainer/VBoxContainer" unique_id=1690618887]
+layout_mode = 2
+max_value = 5.0
+
+[node name="Label2" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1641246690]
+layout_mode = 2
+text = "Mute"
+label_settings = SubResource("LabelSettings_0kbvj")
+
+[node name="Mute" type="CheckBox" parent="Control/MarginContainer/VBoxContainer" unique_id=53767746]
+layout_mode = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="value_changed" from="Control/MarginContainer/VBoxContainer/Volume" to="." method="_on_volume_value_changed"]
+[connection signal="toggled" from="Control/MarginContainer/VBoxContainer/Mute" to="." method="_on_mute_toggled"]
