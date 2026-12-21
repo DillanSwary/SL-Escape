@@ -22,3 +22,4 @@ func _physics_process(delta: float) -> void:
 	$CharacterBody2D.move_and_slide()
 	if Input.is_action_just_pressed("confirm"):
 		change_scene()
+	$Label4.text = 'PARTS COLLECTED = ' + str(Global.parts_collected)

@@ -1418,6 +1418,15 @@ TO RETURN TO MAIN MENU"
 label_settings = SubResource("LabelSettings_vy24t")
 horizontal_alignment = 1
 
+[node name="Label3" type="Label" parent="." unique_id=2064336360]
+texture_filter = 1
+offset_left = -407.0
+offset_top = -474.0
+offset_right = 409.0
+offset_bottom = -225.0
+label_settings = SubResource("LabelSettings_vy24t")
+horizontal_alignment = 1
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1664292583]
 collision_mask = 0
 

@@ -1466,3 +1466,12 @@ TO RETURN TO
 MAIN MENU"
 label_settings = SubResource("LabelSettings_5lwtd")
 horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="." unique_id=1012713415]
+offset_left = -245.0
+offset_top = -24.0
+offset_right = 258.0
+offset_bottom = 117.0
+label_settings = SubResource("LabelSettings_5lwtd")
+horizontal_alignment = 1
+vertical_alignment = 1
